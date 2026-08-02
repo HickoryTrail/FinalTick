@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "FinalTick.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "FinalTick.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
