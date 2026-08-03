@@ -6,6 +6,11 @@
     xmlns:local="using:FinalTick.App">
     <Application.Resources>
         <ResourceDictionary>
+            <!-- Bundled HarmonyOS Sans SC faces; no dependency on system-installed fonts. -->
+            <FontFamily x:Key="HarmonyOSRegularFont">ms-appx:///Assets/Fonts/HarmonyOS_Sans_SC_Regular.ttf#HarmonyOS Sans SC</FontFamily>
+            <FontFamily x:Key="HarmonyOSMediumFont">ms-appx:///Assets/Fonts/HarmonyOS_Sans_SC_Medium.ttf#HarmonyOS Sans SC</FontFamily>
+            <FontFamily x:Key="HarmonyOSBoldFont">ms-appx:///Assets/Fonts/HarmonyOS_Sans_SC_Bold.ttf#HarmonyOS Sans SC</FontFamily>
+            <FontFamily x:Key="HarmonyOSLightFont">ms-appx:///Assets/Fonts/HarmonyOS_Sans_SC_Light.ttf#HarmonyOS Sans SC</FontFamily>
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
                 <!-- Other merged dictionaries here -->

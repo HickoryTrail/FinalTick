@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="FinalTick.App.Views.SoundVolumeRow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    FontFamily="{StaticResource HarmonyOSRegularFont}">
+
+    <Grid ColumnSpacing="12" Padding="0,4">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock x:Name="VolumeText" Grid.Column="0"
+                   FontSize="13" VerticalAlignment="Center"
+                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        <Slider x:Name="VolumeSlider" Grid.Column="1"
+                Minimum="0" Maximum="100" StepFrequency="1"
+                HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                ValueChanged="OnVolumeChanged" />
+    </Grid>
+</UserControl>

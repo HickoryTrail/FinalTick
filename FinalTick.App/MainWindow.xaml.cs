@@ -1,31 +1,66 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
 using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
+using FinalTick.App.Services;
+using FinalTick.App.Views;
+using Microsoft.UI.Windowing;
+using Microsoft.UI.Xaml;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+namespace FinalTick.App;
 
-namespace FinalTick.App
+/// <summary>承载 SetupPage / ExamPage 的单一窗口，兼管全屏与深浅色。</summary>
+public sealed partial class MainWindow : Window
 {
-    /// <summary>
-    /// An empty window that can be used on its own or navigated to within a Frame.
-    /// </summary>
-    public sealed partial class MainWindow : Window
+    public MainWindow()
     {
-        public MainWindow()
+        InitializeComponent();
+
+        Instance = this;
+        AppWindow.Resize(new Windows.Graphics.SizeInt32(1100, 760));
+        ApplyTheme(AppSettings.Current.Theme);
+        RootFrame.Navigate(typeof(SetupPage));
+    }
+
+    /// <summary>当前窗口，供文件选择器取窗口句柄用。</summary>
+    public static MainWindow? Instance { get; private set; }
+
+    /// <summary>当前窗口解析后的主题，供弹出内容保持与窗口一致。</summary>
+    public ElementTheme CurrentTheme => RootGrid.ActualTheme;
+
+    public bool IsFullScreen =>
+        AppWindow.Presenter.Kind == AppWindowPresenterKind.FullScreen;
+
+    public IntPtr WindowHandle => WinRT.Interop.WindowNative.GetWindowHandle(this);
+
+    public void SetFullScreen(bool fullScreen)
+    {
+        var wanted = fullScreen
+            ? AppWindowPresenterKind.FullScreen
+            : AppWindowPresenterKind.Overlapped;
+
+        if (AppWindow.Presenter.Kind != wanted)
         {
-            InitializeComponent();
+            AppWindow.SetPresenter(wanted);
         }
+    }
+
+    /// <summary>套用深浅色偏好，Mica 背景会自动跟随。</summary>
+    public void ApplyTheme(ThemePreference preference)
+    {
+        RootGrid.RequestedTheme = preference switch
+        {
+            ThemePreference.Light => ElementTheme.Light,
+            ThemePreference.Dark => ElementTheme.Dark,
+            _ => ElementTheme.Default
+        };
+    }
+
+    /// <summary>在浅色与深色间切换。当前跟随系统时，先取实际外观再翻到相反的一侧。</summary>
+    public void ToggleTheme()
+    {
+        var isDark = RootGrid.ActualTheme == ElementTheme.Dark;
+        var next = isDark ? ThemePreference.Light : ThemePreference.Dark;
+
+        AppSettings.Current.Theme = next;
+        AppSettings.Save();
+        ApplyTheme(next);
     }
 }
