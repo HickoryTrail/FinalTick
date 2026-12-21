@@ -1,6 +1,9 @@
 # 安装 FinalTick x64
 
-适用于 Windows 10 2004（内部版本 19041）及更新版本的 Windows x64。压缩包中包含 FinalTick 的 MSIX 安装包和自签名公钥证书 `FinalTick.cer`。安装包已包含 .NET 和 Windows App SDK 运行时。
+适用于 Windows 10 2004（内部版本 19041）及更新版本的 Windows x64。压缩包中包含 FinalTick 的 MSIX 安装包和自签名公钥证书 `FinalTick.cer`。首次安装前，请确认设备已安装以下运行时。
+
+- .NET Runtime 10.0（Windows x64）。[Microsoft .NET 下载](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)
+- Windows App Runtime 2.3.1 或更新的 2.x 版本（x64）。[Windows App Runtime 下载](https://learn.microsoft.com/zh-cn/windows/apps/windows-app-sdk/downloads)
 
 1. 从 FinalTick 仓库的 GitHub Actions 下载并解压 `FinalTick-MSIX-x64`。
 2. 以管理员身份打开 Windows PowerShell，切换到解压目录，导入同一压缩包内的证书。首次安装和签名证书更换后需要执行这一步。

@@ -47,15 +47,16 @@ jobs:
           Export-Certificate -Cert $certificate -FilePath 'artifacts/installer/FinalTick.cer' | Out-Null
           "thumbprint=$($certificate.Thumbprint)" >> $env:GITHUB_OUTPUT
 
-      - name: Build self-contained MSIX
+      - name: Build framework-dependent MSIX
         shell: pwsh
         run: >-
           dotnet build FinalTick.App/FinalTick.App.csproj
           --configuration Release
           --runtime win-x64
           -p:Platform=x64
-          -p:SelfContained=true
-          -p:WindowsAppSDKSelfContained=true
+          -p:SelfContained=false
+          -p:WindowsAppSDKSelfContained=false
+          -p:PublishProfile=
           -p:GenerateAppxPackageOnBuild=true
           -p:AppxBundle=Never
           -p:UapAppxPackageBuildMode=SideloadOnly
