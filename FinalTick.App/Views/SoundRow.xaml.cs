@@ -22,11 +22,10 @@ public sealed partial class SoundRow : UserControl
     }
 
     /// <summary>由设置页调用，绑定到某一种提示并载入当前值。</summary>
-    public void Initialize(CueKind kind, string title, SoundService sound)
+    public void Initialize(CueKind kind, SoundService sound)
     {
         _kind = kind;
         _sound = sound;
-        TitleText.Text = title;
 
         UpdateDisplay();
     }

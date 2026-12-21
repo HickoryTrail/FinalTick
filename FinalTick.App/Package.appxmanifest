@@ -16,7 +16,7 @@
   <mp:PhoneIdentity PhoneProductId="28a9add8-2861-447a-9b90-8dc8e46e9dce" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
-    <DisplayName>FinalTick.App</DisplayName>
+    <DisplayName>FinalTick 考试计时器</DisplayName>
     <PublisherDisplayName>HUS</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -35,8 +35,8 @@
       Executable="$targetnametoken$.exe"
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="FinalTick.App"
-        Description="FinalTick.App"
+        DisplayName="FinalTick 考试计时器"
+        Description="考试计时器"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">

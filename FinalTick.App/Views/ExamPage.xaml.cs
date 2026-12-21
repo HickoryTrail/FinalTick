@@ -329,24 +329,10 @@ public sealed partial class ExamPage : Page
         }
     }
 
-    private async void OnSettingsClick(object sender, RoutedEventArgs e)
+    private void OnSettingsClick(object sender, RoutedEventArgs e)
     {
         WakeTools();
-
-        var dialog = new SettingsDialog { XamlRoot = XamlRoot };
-        await dialog.ShowAsync();
-
-        // 提前提醒的分钟数可能变了，按新设置重排剩余提示。
-        if (_plan is not null)
-        {
-            _scheduler = new CueScheduler(
-                ExamClock.BuildCues(_plan, AppSettings.Current.LeadMinutes),
-                DateTime.Now);
-            UpdateDisplay(DateTime.Now);
-        }
-
-        _idleTimer.Interval = TimeSpan.FromSeconds(Math.Max(1, AppSettings.Current.AutoHideSeconds));
-        WakeTools();
+        Frame.Navigate(typeof(SettingsPage));
     }
 
     private void OnThemeClick(object sender, RoutedEventArgs e)

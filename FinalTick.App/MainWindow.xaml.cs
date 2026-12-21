@@ -1,6 +1,7 @@
 using System;
 using FinalTick.App.Services;
 using FinalTick.App.Views;
+using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 
@@ -12,6 +13,14 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+
+        ExtendsContentIntoTitleBar = true;
+        SetTitleBar(AppTitleBar);
+        if (AppWindowTitleBar.IsCustomizationSupported())
+        {
+            AppWindow.TitleBar.ButtonBackgroundColor = Colors.Transparent;
+            AppWindow.TitleBar.ButtonInactiveBackgroundColor = Colors.Transparent;
+        }
 
         Instance = this;
         AppWindow.Resize(new Windows.Graphics.SizeInt32(1100, 760));
@@ -40,6 +49,8 @@ public sealed partial class MainWindow : Window
         {
             AppWindow.SetPresenter(wanted);
         }
+
+        AppTitleBar.Visibility = fullScreen ? Visibility.Collapsed : Visibility.Visible;
     }
 
     /// <summary>套用深浅色偏好，Mica 背景会自动跟随。</summary>

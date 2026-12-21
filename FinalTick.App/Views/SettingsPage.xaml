@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ContentDialog
-    x:Class="FinalTick.App.Views.SettingsDialog"
+<Page
+    x:Class="FinalTick.App.Views.SettingsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:Microsoft.UI.Xaml.Controls"
@@ -9,19 +9,26 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Title="设置"
-    FontFamily="{StaticResource HarmonyOSRegularFont}"
-    BorderThickness="1"
-    CornerRadius="8"
-    Margin="24"
-    Width="500"
-    MaxHeight="520"
-    CloseButtonText="关闭"
-    DefaultButton="Close"
-    Closed="OnClosed">
+    Background="Transparent"
+    FontFamily="{StaticResource HarmonyOSRegularFont}">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="470">
-        <StackPanel HorizontalAlignment="Stretch" Spacing="10">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="32,24">
+        <StackPanel HorizontalAlignment="Stretch" MaxWidth="960" Spacing="16">
+            <Grid ColumnSpacing="16" VerticalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="BackButton" Grid.Column="0" Content="返回"
+                        Click="OnBackClick" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                    <TextBlock Text="设置" FontSize="28" FontWeight="SemiBold"
+                               FontFamily="{StaticResource HarmonyOSMediumFont}" />
+                    <TextBlock Text="提示音、提醒时机与外观"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </Grid>
+
             <toolkit:SettingsExpander Header="下考前提醒"
                                       Description="提前提示与音量"
                                       IsExpanded="True">
@@ -30,7 +37,7 @@
                 </toolkit:SettingsExpander.HeaderIcon>
                 <toolkit:SettingsExpander.Items>
                     <toolkit:SettingsCard Header="提示音文件" Description="未设置时该提示将静音">
-                        <local:SoundRow x:Name="WarningFile" MaxWidth="300"/>
+                        <local:SoundRow x:Name="WarningFile" HorizontalAlignment="Stretch" />
                     </toolkit:SettingsCard>
                     <toolkit:SettingsCard Header="音量" Description="播放音量">
                         <local:SoundVolumeRow x:Name="WarningVolume" />
@@ -46,7 +53,7 @@
                 </toolkit:SettingsExpander.HeaderIcon>
                 <toolkit:SettingsExpander.Items>
                     <toolkit:SettingsCard Header="提示音文件" Description="未设置时该提示将静音">
-                        <local:SoundRow x:Name="SegmentEndFile" MaxWidth="300"/>
+                        <local:SoundRow x:Name="SegmentEndFile" HorizontalAlignment="Stretch" />
                     </toolkit:SettingsCard>
                     <toolkit:SettingsCard Header="音量" Description="播放音量">
                         <local:SoundVolumeRow x:Name="SegmentEndVolume" />
@@ -62,7 +69,7 @@
                 </toolkit:SettingsExpander.HeaderIcon>
                 <toolkit:SettingsExpander.Items>
                     <toolkit:SettingsCard Header="提示音文件" Description="未设置时该提示将静音">
-                        <local:SoundRow x:Name="SwitchFile" MaxWidth="300"/>
+                        <local:SoundRow x:Name="SwitchFile" HorizontalAlignment="Stretch" />
                     </toolkit:SettingsCard>
                     <toolkit:SettingsCard Header="音量" Description="播放音量">
                         <local:SoundVolumeRow x:Name="SwitchVolume" />
@@ -128,13 +135,15 @@
                     <FontIcon Glyph="&#xE8A5;" FontSize="18" />
                 </toolkit:SettingsExpander.HeaderIcon>
                 <toolkit:SettingsExpander.Items>
-                    <toolkit:SettingsCard Header="保存路径">
+                    <toolkit:SettingsCard Header="保存路径"
+                                          HorizontalContentAlignment="Stretch">
                         <TextBlock x:Name="PathText"
                                    TextWrapping="Wrap"
-                                   Width="400"/>
+                                   HorizontalAlignment="Stretch"
+                                   MaxWidth="900" />
                     </toolkit:SettingsCard>
                 </toolkit:SettingsExpander.Items>
             </toolkit:SettingsExpander>
         </StackPanel>
     </ScrollViewer>
-</ContentDialog>
+</Page>

@@ -15,8 +15,6 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
-            <TextBlock x:Name="TitleText" FontSize="14" FontWeight="SemiBold"
-                       FontFamily="{StaticResource HarmonyOSMediumFont}" />
             <TextBlock
                 x:Name="FileText"
                 FontSize="12"

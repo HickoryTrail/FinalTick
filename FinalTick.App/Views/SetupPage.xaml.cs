@@ -213,12 +213,8 @@ public sealed partial class SetupPage : Page
         AppSettings.Save();
     }
 
-    private async void OnSettingsClick(object sender, RoutedEventArgs e)
-    {
-        var dialog = new SettingsDialog { XamlRoot = XamlRoot };
-        await dialog.ShowAsync();
-        Refresh();
-    }
+    private void OnSettingsClick(object sender, RoutedEventArgs e) =>
+        Frame.Navigate(typeof(SettingsPage));
 
     private void OnThemeClick(object sender, RoutedEventArgs e) =>
         MainWindow.Instance?.ToggleTheme();
